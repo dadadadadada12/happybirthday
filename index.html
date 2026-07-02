@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>🎉 Happy Birthday Celebration</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Great+Vibes&family=Poppins:wght@300;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+        /* ----- RESET & BASE ----- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            width: 100%;
+            height: 100%;
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+            background: #1a0f12;
+        }
+
+        /* ----- PAGE CONTAINERS ----- */
+        .page {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.9s ease, transform 0.9s ease;
+            will-change: opacity, transform;
+            z-index: 1;
+        }
+
+        .page.hidden {
+            opacity: 0;
+            transform: scale(1.02);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .page.visible {
+            opacity: 1;
+            transform: scale(1);
+            pointer-events: all;
+            z-index: 2;
+        }
+
+        /* ================================================================
+                   WELCOME PAGE
+                ================================================================ */
+        #welcome-page {
+            background: linear-gradient(145deg, #fff5f7 0%, #ffffff 60%, #fce4ec 100%);
+            flex-direction: column;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        #welcome-page .welcome-content {
+            max-width: 700px;
+            padding: 2rem;
+            animation: fadeUp 1.2s ease forwards;
+        }
+
+        @keyframes fadeUp {
+            0% {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        #welcome-page h1 {
+            font-size: clamp(2.8rem, 10vw, 5.2rem);
+            font-weight: 800;
+            font-family: 'Poppins', sans-serif;
+            color: #2d1b2e;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.4rem;
+            background: linear-gradient(135deg, #c62828, #e53935, #f06292);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 4px 30px rgba(198, 40, 40, 0.15);
+        }
+
+        #welcome-page .subtitle {
+            font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+            font-weight: 300;
+            color: #5d3a4b;
+            letter-spacing: 0.08em;
+            margin-bottom: 2.5rem;
+            font-family: 'Poppins', sans-serif;
+            opacity: 0.85;
+        }
+
+        .btn-birthday {
+            display: inline-block;
+            padding: 1.1rem 3.8rem;
+            font-size: 1.35rem;
+            font-weight: 700;
+            font-family: 'Poppins', sans-serif;
+            color: #fff;
+            border: none;
+            border-radius: 60px;
+            background: linear-gradient(135deg, #d32f2f, #e53935, #f06292);
+            background-size: 200% 200%;
+            box-shadow: 0 8px 28px rgba(211, 47, 47, 0.35);
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.4s ease, background-position 0.6s ease;
+            letter-spacing: 0.04em;
+            position: relative;
+            overflow: hidden;
+            text-decoration: none;
+        }
+
+        .btn-birthday::after {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            border-radius: 62px;
+            background: linear-gradient(135deg, #ff8a80, #ff5252, #d32f2f);
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            filter: blur(8px);
+        }
+
+        .btn-birthday:hover {
+            transform: scale(1.06);
+            box-shadow: 0 12px 44px rgba(211, 47, 47, 0.55), 0 0 40px rgba(244, 67, 54, 0.25);
+            background-position: right center;
+        }
+
+        .btn-birthday:hover::after {
+            opacity: 0.7;
+        }
+
+        .btn-birthday:active {
+            transform: scale(0.96);
+        }
+
+        .welcome-deco {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(244, 67, 54, 0.08), transparent 70%);
+            pointer-events: none;
+        }
+        .welcome-deco.d1 {
+            width: 300px;
+            height: 300px;
+            top: -80px;
+            right: -60px;
+        }
+        .welcome-deco.d2 {
+            width: 400px;
+            height: 400px;
+            bottom: -120px;
+            left: -100px;
+        }
+
+        /* ================================================================
+                   BIRTHDAY PAGE — RGB GRADIENT BACKGROUND
+                ================================================================ */
+        #birthday-page {
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            overflow: hidden;
+            /* Animated RGB gradient background — no images! */
+            background: linear-gradient(135deg, #ff0066, #ff3300, #ffcc00, #33cc33, #0066ff, #9933ff, #ff0066);
+            background-size: 400% 400%;
+            animation: rgbGradient 14s ease-in-out infinite alternate;
+        }
+
+        @keyframes rgbGradient {
+            0% {
+                background-position: 0% 0%;
+            }
+            20% {
+                background-position: 50% 0%;
+            }
+            40% {
+                background-position: 100% 50%;
+            }
+            60% {
+                background-position: 50% 100%;
+            }
+            80% {
+                background-position: 0% 50%;
+            }
+            100% {
+                background-position: 0% 0%;
+            }
+        }
+
+        /* dark overlay for text readability */
+        #birthday-page .readability-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.30);
+            background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.15) 0%, rgba(0, 0, 0, 0.50) 100%);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* subtle sparkle overlay */
+        .sparkle-overlay {
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            pointer-events: none;
+            background:
+                radial-gradient(circle at 15% 25%, rgba(255, 255, 255, 0.08), transparent 40%),
+                radial-gradient(circle at 85% 75%, rgba(255, 255, 255, 0.06), transparent 40%),
+                radial-gradient(circle at 50% 50%, rgba(255, 215, 0, 0.04), transparent 50%);
+        }
+
+        /* ================================================================
+                   FALLING CAKE + GIFT + CONFETTI
+                ================================================================ */
+        #falling-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 3;
+            overflow: hidden;
+        }
+
+        .fall-item {
+            position: absolute;
+            top: -80px;
+            font-size: 2.2rem;
+            opacity: 0.85;
+            will-change: transform, top, left;
+            animation: none;
+            pointer-events: none;
+            filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.25));
+            transition: opacity 0.3s ease;
+            user-select: none;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        /* ================================================================
+                   BIRTHDAY CONTENT (centered, readable)
+                ================================================================ */
+        .birthday-content {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            max-width: 92vw;
+            width: 700px;
+            animation: fadeInContent 1.6s ease forwards;
+        }
+
+        @keyframes fadeInContent {
+            0% {
+                opacity: 0;
+                transform: scale(0.94) translateY(20px);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .birthday-content h1 {
+            font-family: 'Great Vibes', 'Dancing Script', cursive;
+            font-size: clamp(3.2rem, 12vw, 5.6rem);
+            font-weight: 700;
+            color: #fff;
+            text-shadow:
+                0 0 30px rgba(255, 255, 255, 0.4),
+                0 0 80px rgba(255, 200, 50, 0.25),
+                0 4px 20px rgba(0, 0, 0, 0.6);
+            margin-bottom: 0.6rem;
+            letter-spacing: 0.03em;
+            line-height: 1.1;
+            text-align: center;
+        }
+
+        .birthday-content h1 .accent {
+            color: #ffcc00;
+            text-shadow:
+                0 0 40px rgba(255, 200, 0, 0.6),
+                0 0 100px rgba(255, 200, 0, 0.3),
+                0 0 200px rgba(255, 100, 0, 0.15);
+        }
+
+        /* ================================================================
+                   PHOTO DISPLAY — DYNAMIC SIDE-BY-SIDE (NO CIRCLE)
+                ================================================================ */
+        .photo-grid {
+            display: flex;
+            gap: 1.8rem;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            margin: 0.8rem auto 1.2rem;
+            width: 100%;
+        }
+
+        .photo-item {
+            flex: 1 1 0;
+            min-width: 140px;
+            max-width: 280px;
+            aspect-ratio: 3/4;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow:
+                0 15px 45px rgba(0, 0, 0, 0.5),
+                0 0 0 2px rgba(255, 215, 0, 0.3),
+                0 0 0 5px rgba(255, 100, 80, 0.1);
+            transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.5s ease;
+            position: relative;
+            background: #2d1b1e;
+        }
+
+        .photo-item::before {
+            content: '';
+            position: absolute;
+            inset: -3px;
+            border-radius: 26px;
+            background: linear-gradient(135deg, #ffd700, #ff6f00, #ffd700, #ffab00);
+            background-size: 300% 300%;
+            z-index: -1;
+            animation: borderGlow 4s ease-in-out infinite;
+            filter: blur(6px);
+            opacity: 0.5;
+            transition: opacity 0.5s ease;
+        }
+
+        .photo-item:hover::before {
+            opacity: 0.9;
+        }
+
+        @keyframes borderGlow {
+            0%,
+            100% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+
+        .photo-item:hover {
+            transform: scale(1.04) translateY(-6px);
+            box-shadow:
+                0 25px 60px rgba(0, 0, 0, 0.6),
+                0 0 0 3px rgba(255, 215, 0, 0.5),
+                0 0 0 8px rgba(255, 100, 80, 0.15);
+        }
+
+        .photo-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.8s ease;
+        }
+
+        .photo-item:hover img {
+            transform: scale(1.06);
+        }
+
+        .photo-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 1.2rem 0.8rem 0.8rem;
+            text-align: center;
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(0.9rem, 2vw, 1.2rem);
+            color: #fff;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.6));
+            backdrop-filter: blur(4px);
+            letter-spacing: 0.06em;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+            border-bottom-left-radius: 24px;
+            border-bottom-right-radius: 24px;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+
+        .photo-item:hover .photo-caption {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .photo-item .caption-emoji {
+            color: #ffcc00;
+        }
+
+        /* ================================================================
+                   BIRTHDAY WISH TEXT
+                ================================================================ */
+        .wish-text {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(1.0rem, 2.8vw, 1.5rem);
+            color: rgba(255, 255, 255, 0.95);
+            text-shadow: 0 2px 30px rgba(0, 0, 0, 0.6), 0 0 40px rgba(0, 0, 0, 0.2);
+            margin-top: 0.4rem;
+            text-align: center;
+            font-weight: 400;
+            letter-spacing: 0.04em;
+            background: rgba(0, 0, 0, 0.20);
+            padding: 0.4rem 1.8rem;
+            border-radius: 40px;
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255, 215, 0, 0.08);
+        }
+
+        .wish-text span {
+            color: #ffcc00;
+            text-shadow: 0 0 20px rgba(255, 200, 0, 0.3);
+        }
+
+        /* ================================================================
+                   RESPONSIVE
+                ================================================================ */
+        @media (max-width: 600px) {
+            .photo-grid {
+                gap: 1rem;
+            }
+            .photo-item {
+                min-width: 120px;
+                max-width: 200px;
+            }
+            .birthday-content h1 {
+                font-size: clamp(2.8rem, 14vw, 4rem);
+            }
+            .btn-birthday {
+                padding: 0.9rem 2.8rem;
+                font-size: 1.1rem;
+            }
+            #welcome-page h1 {
+                font-size: clamp(2.2rem, 10vw, 3.6rem);
+            }
+            .wish-text {
+                font-size: clamp(0.9rem, 2.8vw, 1.2rem);
+                padding: 0.3rem 1.2rem;
+            }
+            .fall-item {
+                font-size: 1.6rem;
+            }
+            .photo-caption {
+                opacity: 1;
+                transform: translateY(0);
+                padding: 0.8rem 0.4rem;
+                font-size: 0.9rem;
+                background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
+            }
+        }
+
+        @media (max-width: 400px) {
+            .photo-item {
+                min-width: 100px;
+                max-width: 150px;
+            }
+            .birthday-content h1 {
+                font-size: clamp(2.2rem, 12vw, 3rem);
+            }
+            .fall-item {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================================
+    WELCOME PAGE
+    ============================================================ -->
+    <div id="welcome-page" class="page visible">
+        <div class="welcome-deco d1"></div>
+        <div class="welcome-deco d2"></div>
+        <div class="welcome-content">
+            <h1>🎉 Welcome to the Celebration</h1>
+            <p class="subtitle">✨ Click below to begin… ✨</p>
+            <button class="btn-birthday" id="goToBirthdayBtn">🎂 Happy Birthday</button>
+        </div>
+    </div>
+
+    <!-- ============================================================
+    BIRTHDAY PAGE — RGB GRADIENT + FALLING CAKES & GIFTS
+    ============================================================ -->
+    <div id="birthday-page" class="page hidden">
+        <!-- readability overlay -->
+        <div class="readability-overlay"></div>
+        <div class="sparkle-overlay"></div>
+
+        <!-- falling items container -->
+        <div id="falling-container"></div>
+
+        <!-- centered content -->
+        <div class="birthday-content">
+            <h1>
+                Happy <span class="accent">Birthday</span>!
+            </h1>
+
+            <!-- ============================================================ -->
+            <!-- PHOTO PLACEHOLDERS - REPLACE THE SRC WITH YOUR IMAGE PATHS    -->
+            <!-- ============================================================ -->
+            <div class="photo-grid">
+                <div class="photo-item">
+                    <img
+                    src="https://res.cloudinary.com/gzmnxl2t/image/upload/f_auto,q_auto/11198_api4pa"
+                    alt="Birthday Girl 1"
+                    id="photo1"
+                    />
+                    <div class="photo-caption"><span class="caption-emoji">✨</span> Beautiful Soul <span class="caption-emoji">✨</span></div>
+                </div>
+                <div class="photo-item">
+                    <img
+                    src="https://res.cloudinary.com/gzmnxl2t/image/upload/f_auto,q_auto/11199_gvomwi"
+                    alt="Birthday Girl 2"
+                    id="photo2"
+                    />
+                    <div class="photo-caption"><span class="caption-emoji">🌟</span> Radiant Smile <span class="caption-emoji">🌟</span></div>
+                </div>
+            </div>
+            <!-- ============================================================ -->
+            <!-- END PHOTO PLACEHOLDERS                                       -->
+            <!-- ============================================================ -->
+
+            <p class="wish-text">
+                🌹 May your day be as <span>beautiful</span> and <span>radiant</span> as you are. 🌹
+            </p>
+        </div>
+    </div>
+
+    <!-- ============================================================
+    JAVASCRIPT
+    ============================================================ -->
+    <script>
+        // ============================================================
+        //  PAGE TRANSITION
+        // ============================================================
+        const welcomePage = document.getElementById('welcome-page');
+        const birthdayPage = document.getElementById('birthday-page');
+        const goBtn = document.getElementById('goToBirthdayBtn');
+
+        goBtn.addEventListener('click', () => {
+            welcomePage.classList.remove('visible');
+            welcomePage.classList.add('hidden');
+
+            setTimeout(() => {
+                birthdayPage.classList.remove('hidden');
+                void birthdayPage.offsetWidth;
+                birthdayPage.classList.add('visible');
+                startFallingItems();
+            }, 350);
+        });
+
+        // ============================================================
+        //  FALLING CAKE + GIFT + CONFETTI ANIMATION
+        // ============================================================
+        const emojis = ['🎂', '🎁', '🎈', '🎉', '🎊', '🧁', '🍰', '🎀', '✨', '💝', '🌸', '🌺'];
+        let fallingRunning = false;
+        let fallingItems = [];
+        let fallingAnimId = null;
+
+        function createFallItem() {
+            const el = document.createElement('div');
+            el.className = 'fall-item';
+            el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+
+            const size = 1.2 + Math.random() * 2.2;
+            el.style.fontSize = size + 'rem';
+
+            const x = Math.random() * 100;
+            el.style.left = x + '%';
+            el.style.top = '-60px';
+
+            const duration = 7 + Math.random() * 12;
+            const delay = Math.random() * 6;
+            const rotation = (Math.random() - 0.5) * 720;
+            const drift = 60 + Math.random() * 160;
+            const dir = Math.random() > 0.5 ? 1 : -1;
+            const wobble = 0.4 + Math.random() * 0.8;
+
+            el.dataset.duration = duration;
+            el.dataset.delay = delay;
+            el.dataset.rotation = rotation;
+            el.dataset.drift = drift;
+            el.dataset.dir = dir;
+            el.dataset.wobble = wobble;
+            el.dataset.startX = x;
+            el.dataset.startTime = null;
+            el.dataset.initialY = -60 - Math.random() * 100;
+
+            el.style.opacity = 0.5 + Math.random() * 0.4;
+            el.style.transform = `rotate(${Math.random() * 360}deg) scale(${0.8 + Math.random() * 0.4})`;
+
+            return el;
+        }
+
+        function animateFalling(timestamp) {
+            if (!fallingRunning) return;
+
+            const container = document.getElementById('falling-container');
+            const cH = container.clientHeight || window.innerHeight;
+            const cW = container.clientWidth || window.innerWidth;
+
+            // target count based on screen size
+            const target = Math.min(45, Math.floor(window.innerWidth / 28) + 18);
+
+            while (fallingItems.length < target) {
+                const item = createFallItem();
+                container.appendChild(item);
+                fallingItems.push(item);
+            }
+
+            // remove excess
+            while (fallingItems.length > target + 12) {
+                const item = fallingItems.pop();
+                if (item.parentNode) item.parentNode.removeChild(item);
+            }
+
+            for (const item of fallingItems) {
+                if (!item.parentNode) continue;
+
+                const duration = parseFloat(item.dataset.duration);
+                const delay = parseFloat(item.dataset.delay);
+                const rotSpeed = parseFloat(item.dataset.rotation);
+                const drift = parseFloat(item.dataset.drift);
+                const dir = parseFloat(item.dataset.dir);
+                const wobble = parseFloat(item.dataset.wobble);
+                const startX = parseFloat(item.dataset.startX);
+                const startY = parseFloat(item.dataset.initialY);
+
+                const elapsed = (timestamp / 1000) + delay;
+                const progress = (elapsed % duration) / duration;
+
+                // y: from top to bottom + beyond
+                const y = startY + progress * (cH + 120);
+
+                // x: drift + sine wobble
+                const wobbleOffset = Math.sin(elapsed * wobble * 0.7 + parseFloat(item.dataset.seed || 0)) * 50;
+                const driftOffset = Math.sin(elapsed * 0.25 + parseFloat(item.dataset.seed2 || 0)) * drift * 0.35;
+                const xOffset = (progress * drift * dir) + wobbleOffset + driftOffset;
+                const xPercent = startX + (xOffset / cW * 100);
+                const clampedX = Math.max(-8, Math.min(108, xPercent));
+
+                // rotation
+                const rotation = progress * rotSpeed + Math.sin(elapsed * 0.3 + parseFloat(item.dataset.seed3 || 0)) * 30;
+
+                // opacity: fade in/out
+                let opacity = 0.6 + Math.sin(progress * Math.PI) * 0.3;
+                if (progress < 0.04) opacity = progress / 0.04 * 0.5;
+                if (progress > 0.92) opacity = (1 - (progress - 0.92) / 0.08) * 0.6;
+                opacity = Math.max(0.15, Math.min(0.9, opacity));
+
+                // scale wobble
+                const scale = 0.8 + Math.sin(elapsed * 0.3 + parseFloat(item.dataset.seed4 || 0)) * 0.2;
+
+                item.style.top = y + 'px';
+                item.style.left = clampedX + '%';
+                item.style.transform = `rotate(${rotation}deg) scale(${scale})`;
+                item.style.opacity = opacity;
+            }
+
+            fallingAnimId = requestAnimationFrame(animateFalling);
+        }
+
+        let fallingStarted = false;
+
+        function startFallingItems() {
+            if (fallingStarted) return;
+            fallingStarted = true;
+            fallingRunning = true;
+
+            const container = document.getElementById('falling-container');
+            const count = Math.min(38, Math.floor(window.innerWidth / 26) + 14);
+
+            for (let i = 0; i < count; i++) {
+                const item = createFallItem();
+                item.dataset.seed = Math.random() * 100;
+                item.dataset.seed2 = Math.random() * 100;
+                item.dataset.seed3 = Math.random() * 100;
+                item.dataset.seed4 = Math.random() * 100;
+                item.dataset.startX = Math.random() * 100;
+                item.dataset.initialY = -60 - Math.random() * 140;
+                item.style.top = item.dataset.initialY + 'px';
+                item.style.left = item.dataset.startX + '%';
+                container.appendChild(item);
+                fallingItems.push(item);
+            }
+
+            if (fallingAnimId) cancelAnimationFrame(fallingAnimId);
+            fallingAnimId = requestAnimationFrame(animateFalling);
+        }
+
+        // handle resize
+        let resizeTimer;
+        window.addEventListener('resize', () => {
+            clearTimeout(resizeTimer);
+            resizeTimer = setTimeout(() => {
+                if (fallingRunning) {
+                    // count will auto-adjust in loop
+                }
+            }, 250);
+        });
+
+        // ============================================================
+        //  KEYBOARD SHORTCUT: 'B' to jump to birthday
+        // ============================================================
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'b' || e.key === 'B') {
+                if (welcomePage.classList.contains('visible')) {
+                    goBtn.click();
+                }
+            }
+        });
+
+        console.log('🎉 Welcome! Press "B" to jump to the birthday page.');
+        console.log('📸 To add your images, replace the "src" attribute of the "photo1" and "photo2" img tags.');
+    </script>
+
+</body>
+</html>
